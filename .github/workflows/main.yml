@@ -1,6 +1,6 @@
 name: Deploy Random Quote Generator
 
-on:
+on: 
   push:
     branches:
       - main
