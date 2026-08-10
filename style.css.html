@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #eef2ff,
+        #dbeafe,
+        #f5f3ff
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.app {
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 15px;
+
+    border-radius: 18px;
+
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #8b5cf6
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 32px;
+
+    box-shadow:
+        0 10px 25px rgba(79, 70, 229, 0.25);
+}
+
+.header h1 {
+    font-size: 34px;
+    color: #111827;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #6b7280;
+    font-size: 16px;
+}
+
+.quote-card {
+    background: white;
+
+    border-radius: 24px;
+
+    padding: 50px 55px;
+
+    box-shadow:
+        0 20px 50px rgba(31, 41, 55, 0.12);
+
+    border: 1px solid #e5e7eb;
+}
+
+.quote-icon {
+    font-size: 70px;
+    line-height: 40px;
+    color: #6366f1;
+    font-family: Georgia, serif;
+}
+
+#quote {
+    margin-top: 20px;
+
+    font-size: 27px;
+    line-height: 1.6;
+
+    color: #1f2937;
+
+    font-weight: 500;
+}
+
+.author {
+    margin-top: 25px;
+
+    font-size: 17px;
+
+    color: #6366f1;
+
+    font-weight: 600;
+}
+
+.buttons {
+    margin-top: 35px;
+
+    display: flex;
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+
+    padding: 13px 22px;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+#newQuoteBtn {
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #8b5cf6
+    );
+
+    color: white;
+
+    box-shadow:
+        0 7px 18px rgba(99, 102, 241, 0.25);
+}
+
+#copyBtn {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+#newQuoteBtn:hover {
+    box-shadow:
+        0 10px 25px rgba(99, 102, 241, 0.35);
+}
+
+#copyBtn:hover {
+    background: #e5e7eb;
+}
+
+.footer {
+    margin-top: 25px;
+
+    color: #6b7280;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .quote-card {
+        padding: 35px 22px;
+    }
+
+    #quote {
+        font-size: 21px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Random Quote Generator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <div class="header">
+            <div class="logo">✨</div>
+
+            <h1>Random Quote Generator</h1>
+
+            <p>Get inspired with a new quote every time.</p>
+        </div>
+
+
+        <div class="quote-card">
+
+            <div class="quote-icon">“</div>
+
+            <p id="quote">
+                The best way to predict the future is to create it.
+            </p>
+
+            <div class="author">
+                — <span id="author">Peter Drucker</span>
+            </div>
+
+
+            <div class="buttons">
+
+                <button
+                    id="newQuoteBtn"
+                    onclick="generateQuote()">
+                    🔄 New Quote
+                </button>
+
+                <button
+                    id="copyBtn"
+                    onclick="copyQuote()">
+                    📋 Copy Quote
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer">
+            <span>💡 Stay inspired. Keep learning.</span>
+        </div>
+
+    </div>
+
+
+    <script>
+const quotes = [
+    ["The best way to predict the future is to create it.", "Peter Drucker"],
+    ["Believe you can and you're halfway there.", "Theodore Roosevelt"],
+    ["It always seems impossible until it's done.", "Nelson Mandela"],
+    ["The only way to do great work is to love what you do.", "Steve Jobs"],
+    ["Success is not final, failure is not fatal.", "Winston Churchill"]
+];
+
+let index = 0;
+
+document.getElementById("newQuoteBtn").addEventListener("click", function () {
+    index = (index + 1) % quotes.length;
+
+    document.getElementById("quote").textContent = quotes[index][0];
+    document.getElementById("author").textContent = quotes[index][1];
+});
+
+document.getElementById("copyBtn").addEventListener("click", function () {
+    const text =
+        `"${document.getElementById("quote").textContent}" — ${document.getElementById("author").textContent}`;
+
+    navigator.clipboard.writeText(text);
+
+    this.textContent = "✅ Copied!";
+
+    setTimeout(() => {
+        this.textContent = "📋 Copy Quote";
+    }, 1500);
+});
+</script>
+
+</body>
+</html>

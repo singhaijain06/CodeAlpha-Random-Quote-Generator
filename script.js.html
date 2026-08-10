@@ -1,0 +1,102 @@
+const quotes = [
+    {
+        quote: "The best way to predict the future is to create it.",
+        author: "Peter Drucker"
+    },
+    {
+        quote: "Believe you can and you're halfway there.",
+        author: "Theodore Roosevelt"
+    },
+    {
+        quote: "It always seems impossible until it's done.",
+        author: "Nelson Mandela"
+    },
+    {
+        quote: "The only way to do great work is to love what you do.",
+        author: "Steve Jobs"
+    },
+    {
+        quote: "Success is not final, failure is not fatal.",
+        author: "Winston Churchill"
+    },
+    {
+        quote: "Dream big and dare to fail.",
+        author: "Norman Vincent Peale"
+    },
+    {
+        quote: "Do what you can, with what you have, where you are.",
+        author: "Theodore Roosevelt"
+    },
+    {
+        quote: "It does not matter how slowly you go as long as you do not stop.",
+        author: "Confucius"
+    },
+    {
+        quote: "The future depends on what you do today.",
+        author: "Mahatma Gandhi"
+    },
+    {
+        quote: "Great things are done by a series of small things brought together.",
+        author: "Vincent van Gogh"
+    },
+    {
+        quote: "Opportunities don't happen. You create them.",
+        author: "Chris Grosser"
+    },
+    {
+        quote: "Success is the sum of small efforts, repeated day in and day out.",
+        author: "Robert Collier"
+    },
+    {
+        quote: "Don't let yesterday take up too much of today.",
+        author: "Will Rogers"
+    },
+    {
+        quote: "Everything you've ever wanted is on the other side of fear.",
+        author: "George Addair"
+    },
+    {
+        quote: "The secret of getting ahead is getting started.",
+        author: "Mark Twain"
+    }
+];
+
+let currentIndex = 0;
+
+function generateQuote() {
+
+    currentIndex++;
+
+    if (currentIndex >= quotes.length) {
+        currentIndex = 0;
+    }
+
+    document.getElementById("quote").textContent =
+        quotes[currentIndex].quote;
+
+    document.getElementById("author").textContent =
+        quotes[currentIndex].author;
+}
+
+function copyQuote() {
+
+    const quote =
+        document.getElementById("quote").textContent;
+
+    const author =
+        document.getElementById("author").textContent;
+
+    navigator.clipboard.writeText(
+        `"${quote}" — ${author}`
+    );
+
+    document.getElementById("copyBtn").textContent =
+        "✅ Copied!";
+
+    setTimeout(function () {
+
+        document.getElementById("copyBtn").textContent =
+            "📋 Copy Quote";
+
+    }, 1500);
+}
